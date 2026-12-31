@@ -66,7 +66,6 @@ export const githubReviewPR = inngest.createFunction(
                 fileName: change.filename,
                 status: change.status,
                 changes: change.patch,
-                patch: change.patch,
                 additions: change.additions,
                 deletions: change.deletions,
                 previous_filename: change.previous_filename,
