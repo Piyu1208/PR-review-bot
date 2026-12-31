@@ -2,8 +2,8 @@ import 'dotenv/config';
 
 import express from "express";
 import { serve } from "inngest/express";
-import { inngest } from "./inngest/client.js";
-import { processTask } from "./inngest/functions/reviewFunction.js";
+import { inngest, functions } from "./inngest/index.js";
+
 
 const app = express();
 const port = 3000;
@@ -11,7 +11,7 @@ const port = 3000;
 app.use(express.json());
 app.use(
   "/api/inngest",
-  serve({ client: inngest, functions: [processTask] })
+  serve({ client: inngest, functions })
 );
 
 app.get('/', (req, res) => {
